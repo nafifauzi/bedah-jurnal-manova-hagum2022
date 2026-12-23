@@ -1,0 +1,550 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================================
+% PAKET STANDAR LATEX (SIAP KOMPILASI DI OVERLEAF, TEXLIVE, DAN MIKTEX)
+% Pastikan file .tex ini berada dalam satu folder dengan kelima file fig1..fig5.png
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3cm,
+    right=2.5cm
+}
+\usepackage{setspace}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% Pengaturan Header dan Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Bedah Jurnal \& Praktik MANOVA | Kelompok Josjis}
+\fancyhead[R]{\small S1 Matematika FMIPA UNESA}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+% Format Judul Bagian
+\titleformat{\section}{\large\bfseries}{\Alph{section}.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\Alph{section}.\arabic{subsection}}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{\Alph{section}.\arabic{subsection}.\arabic{subsubsection}}{0.5em}{}
+
+% Makro Notasi Vektor dan Matriks Multivariat
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Hm}{\mathbf{H}}
+\newcommand{\Smat}{\mathbf{S}}
+\newcommand{\Sig}{\boldsymbol{\Sigma}}
+\newcommand{\y}{\mathbf{y}}
+\newcommand{\ybar}{\bar{\mathbf{y}}}
+\newcommand{\muv}{\boldsymbol{\mu}}
+\newcommand{\alphav}{\boldsymbol{\alpha}}
+\newcommand{\betav}{\boldsymbol{\beta}}
+\newcommand{\gammav}{\boldsymbol{\gamma}}
+\newcommand{\epsv}{\boldsymbol{\varepsilon}}
+\newcommand{\zerov}{\mathbf{0}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Cov}{Cov}
+
+\begin{document}
+
+% ============================================================================
+% HALAMAN SAMPUL (COVER)
+% ============================================================================
+\begin{titlepage}
+    \singlespacing
+    \centering
+
+    {\normalsize\bfseries LAPORAN TUGAS KELOMPOK MATA KULIAH STATISTIKA MULTIVARIAT\par}
+    \vspace{0.25cm}
+    {\Large\bfseries BEDAH JURNAL DAN PRAKTIK KOMPUTASI\\[0.1cm]ANALISIS VARIANS MULTIVARIAT (MANOVA)\par}
+    \vspace{0.3cm}
+    \rule{\textwidth}{1pt}\\[0.18cm]
+    {\small\bfseries Telaah Kritis dan Replikasi Data Mentah Artikel:\par}
+    \vspace{0.08cm}
+    {\normalsize\itshape ``Progression in training volume and perceived psychological and physiological training distress in Norwegian student athletes: A cross-sectional study''\par}
+    \vspace{0.08cm}
+    {\footnotesize Cathrine Nyhus Hagum, Espen T\o nnessen, dan Shaher A.\ I.\ Shalfawi\\(\textit{PLOS ONE}, 2022, Vol.\ 17, No.\ 2, e0263575; DOI: \texttt{10.1371/journal.pone.0263575})\par}
+    \vspace{0.08cm}
+    \rule{\textwidth}{1pt}
+
+    \vfill
+
+    % ========================================================================
+    % SPACE LOGO KAMPUS (UNIVERSITAS NEGERI SURABAYA)
+    % Petunjuk: Jika sudah menaruh file logo_unesa.png di folder ini,
+    % hapus blok tikzpicture di bawah lalu aktifkan baris \includegraphics.
+    % ========================================================================
+    % \includegraphics[width=3.6cm]{logo_unesa.png}
+    \begin{tikzpicture}
+        \draw[dashed, line width=1pt, color=gray!80, rounded corners=4pt] (0,0) rectangle (3.6,3.6);
+        \node[align=center, text width=3.2cm, font=\footnotesize\color{gray!90}] at (1.8,1.8) {
+            \textbf{SPACE LOGO}\\[0.1cm]
+            \textbf{UNESA}\\[0.15cm]
+            {\scriptsize (Ganti kotak ini dengan \texttt{\textbackslash includegraphics} \texttt{\{logo\_unesa.png\}})}
+        };
+    \end{tikzpicture}
+
+    \vfill
+
+    {\normalsize\bfseries Disusun oleh:\par}
+    \vspace{0.12cm}
+    {\large\bfseries KELOMPOK JOSJIS\par}
+    \vspace{0.25cm}
+
+    % ========================================================================
+    % ISIAN NAMA LENGKAP DAN NIM ANGGOTA KELOMPOK JOSJIS
+    % ========================================================================
+    {\small
+    \renewcommand{\arraystretch}{1.22}
+    \begin{tabular}{p{0.6cm} p{7.0cm} p{4.0cm}}
+        \toprule
+        \textbf{No.} & \textbf{Nama Lengkap Anggota} & \textbf{NIM} \\
+        \midrule
+        1. & \dotfill\ \textit{[Isi Nama Anggota 1]} & \dotfill\ \textit{[Isi NIM 1]} \\
+        2. & \dotfill\ \textit{[Isi Nama Anggota 2]} & \dotfill\ \textit{[Isi NIM 2]} \\
+        3. & \dotfill\ \textit{[Isi Nama Anggota 3]} & \dotfill\ \textit{[Isi NIM 3]} \\
+        \bottomrule
+    \end{tabular}
+    \renewcommand{\arraystretch}{1.0}
+    \par}
+
+    \vfill
+
+    {\normalsize\bfseries PROGRAM STUDI S1 MATEMATIKA\par}
+    \vspace{0.08cm}
+    {\normalsize\bfseries FAKULTAS MATEMATIKA DAN ILMU PENGETAHUAN ALAM\par}
+    \vspace{0.08cm}
+    {\large\bfseries UNIVERSITAS NEGERI SURABAYA\par}
+    \vspace{0.1cm}
+    {\large\bfseries 2026\par}
+\end{titlepage}
+
+\onehalfspacing
+
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% ============================================================================
+% BAGIAN A. PENDAHULUAN
+% ============================================================================
+\section{Pendahuluan}
+
+\subsection{Latar Belakang dan Konteks Penelitian}
+Atlet remaja yang menempuh pendidikan sekolah menengah atas menghadapi tuntutan ganda berupa peningkatan beban latihan fisik dan beban akademik sekolah. Ketidakseimbangan antara volume latihan, stresor kehidupan non-latihan, dan waktu pemulihan memicu sindrom latihan berlebih (\textit{overtraining}), cedera lempeng pertumbuhan tulang, serta tekanan psikologis selama masa pubertas. Pemantauan beban latihan konvensional umumnya hanya mencatat jam latihan eksternal tanpa memetakan respons psikofisiologis atlet terhadap beban tersebut.
+
+Nyhus Hagum dkk.\ (2022) memetakan volume latihan mingguan sekaligus distres latihan psikologis dan fisiologis pada $N = 608$ atlet pelajar sekolah menengah atas di Norwegia yang mengambil mata kuliah pilihan olahraga prestasi (\textit{top-standard sport}). Tim peneliti menggunakan instrumen \textit{Multicomponent Training Distress Scale} versi bahasa Norwegia (MTDS-N) untuk menguji pengaruh volume latihan mingguan, jenis kelamin, tingkat kelas, jenis cabang olahraga, dan program studi terhadap enam dimensi distres latihan. Ketersediaan data mentah asli penulis (\texttt{S1\_Dataset\_Hagum\_2022.xlsx}) memungkinkan kelompok kami mengaudit klaim metodologis artikel sekaligus menjalankan replikasi komputasi penuh menggunakan Python.
+
+\subsection{Alasan Pemilihan Metode (MANOVA)}
+Instrumen MTDS-N mengukur enam respons distres pada atlet yang sama: depresi (\textit{depression}), kelesuan atau pembalikan skor semangat (\textit{vigour reversed}), gejala fisik (\textit{physical symptoms}), gangguan tidur (\textit{sleep disturbances}), stres (\textit{stress}), dan kelelahan (\textit{fatigue}). Pemodelan keenam variabel tersebut sebagai satu vektor respons $\y \in \R^{6 \times 1}$ di dalam kerangka \textit{Multivariate Analysis of Variance} (MANOVA) berpijak pada tiga alasan matematis (Rencher \& Christensen, 2012; Johnson \& Wichern, 2007):
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Pengendalian Laju Galat Tipe I Keluarga Uji.} Pelaksanaan $p = 6$ uji ANOVA univariat terpisah pada taraf nyata $\alpha = 0,05$ menaikkan peluang penolakan keliru minimal satu hipotesis nol hingga $1 - (1 - 0,05)^6 = 0,2649$ ($26,49\%$) apabila keenam respons saling bebas. Uji MANOVA menjaga peluang galat Tipe I serempak tetap pada batas $\alpha$ melalui pengujian satu distribusi statistik multivariat.
+    \item \textbf{Pemanfaatan Struktur Kovarians Psikologis dan Fisiologis.} Beban psikologis (stres, depresi) berinteraksi erat dengan keluhan fisik dan perilaku (gangguan tidur, kelelahan) pada atlet yang sama. Uji univariat terpisah membuang seluruh elemen kovarians luar-diagonal pada matriks jumlah kuadrat dan hasil kali silang (\textit{Sums of Squares and Cross-Products} atau SSCP) galat $\E$ maupun hipotesis $\Hm$. MANOVA memasukkan struktur kovarians tersebut melalui matriks $\E^{-1}\Hm$.
+    \item \textbf{Deteksi Pemisahan Kombinasi Linear di Ruang $\R^6$.} Dua kelompok atlet dapat memiliki selisih rata-rata marjinal yang moderat pada masing-masing subskala MTDS-N, namun terpisah kuat sepanjang suatu vektor kombinasi linear $\mathbf{a}^\top \y$ yang menggabungkan beberapa dimensi distres. MANOVA mencari kombinasi linear yang memaksimumkan rasio variasi antarkelompok terhadap variasi dalam-kelompok.
+\end{enumerate}
+
+\textbf{Evaluasi atas Penjelasan Penulis Jurnal:} Nyhus Hagum dkk.\ (2022) memverifikasi kelayakan konseptual MANOVA dengan memeriksa matriks korelasi bivariat Pearson antar keenam dimensi MTDS-N ($r = -0,002$ sampai $0,436$ pada pria; $r = 0,030$ sampai $0,638$ pada wanita) serta memilih Analisis Fungsi Diskriminan Deskriptif (\textit{Descriptive Discriminant Analysis} atau DDA) agar interpretasi pasca-MANOVA tetap mempertahankan kombinasi linear keenam respons. Namun penulis mengabaikan penjelasan matematis mengenai pengendalian laju galat Tipe I lintas empat model MANOVA terpisah yang mereka jalankan pada sampel yang sama.
+
+\subsection{State of the Art}
+Penelitian beban latihan atlet muda sebelumnya di Norwegia dan Eropa berfokus pada pencatatan jam latihan tahunan pada satu cabang olahraga tunggal (seperti ski lintas alam, dayung, atau sepak bola) atau memvalidasi struktur enam faktor kuesioner MTDS-N melalui \textit{Confirmatory Factor Analysis} dengan reliabilitas McDonald's $\omega \in [0,725;\ 0,862]$ tanpa menguji interaksi periodisasi tingkat kelas (Hagum \& Shalfawi, 2020; Main \& Grove, 2009). Studi lain pada atlet pelajar ski alpen di Swedia ($n = 173$) serta pedayung elit Australia ($n = 17$) menganalisis skor distres latihan pada sampel kecil dan belum menguji interaksi antara progresi tingkat kelas sekolah menengah dengan kategori volume latihan mingguan lintas beragam cabang olahraga.
+
+Nyhus Hagum dkk.\ (2022) mengisi celah tersebut dengan melibatkan sampel lintas nasional dari 34 sekolah menengah atas di Norwegia ($N = 608$), memodelkan desain faktorial dua arah antara kategori volume latihan mingguan dan empat karakteristik atlet, serta menerapkan DDA sebagai prosedur uji lanjut multivariat menggantikan rangkaian ANOVA univariat konvensional.
+
+\subsection{Tujuan dan Permasalahan}
+Kami merumuskan kembali tujuan utama bagian multivariat penelitian Nyhus Hagum dkk.\ (2022) sebagai pengujian pengaruh utama dan efek interaksi antara volume latihan mingguan dan faktor karakteristik atlet (jenis kelamin, tingkat kelas, jenis olahraga, dan program studi) terhadap vektor rata-rata enam dimensi distres latihan MTDS-N di ruang $\R^6$. Pertanyaan penelitian utamanya meliputi:
+\begin{enumerate}[leftmargin=1.5em]
+    \item Apakah terdapat interaksi multivariat antara volume latihan mingguan dan karakteristik atlet (jenis kelamin, tingkat kelas, jenis olahraga, program studi) terhadap vektor rata-rata enam dimensi distres latihan MTDS-N?
+    \item Apakah vektor rata-rata enam dimensi distres latihan MTDS-N berbeda menurut efek utama volume latihan mingguan maupun efek utama jenis kelamin, tingkat kelas, jenis olahraga, dan program studi?
+    \item Kombinasi linear variabel MTDS-N manakah yang memisahkan kelompok atlet pada efek multivariat yang terbukti nyata melalui Analisis Fungsi Diskriminan Deskriptif?
+\end{enumerate}
+
+% ============================================================================
+% BAGIAN B. METODOLOGI
+% ============================================================================
+\section{Metodologi}
+
+\subsection{Identifikasi Variabel dan Data}
+
+\subsubsection{Variabel Respons}
+Vektor respons $\y = (Y_1, Y_2, Y_3, Y_4, Y_5, Y_6)^\top \in \R^{6 \times 1}$ terdiri atas rata-rata skor butir pada enam faktor instrumen MTDS-N (22 butir berskala Likert $1$ sampai $5$). Subskala \textit{vigour} yang bermakna positif dibalik skornya (\textit{reverse-scored}) oleh peneliti sebelum analisis sehingga skor tinggi pada seluruh enam variabel mencerminkan tingkat distres yang tinggi. Peneliti memperlakukan rata-rata skor subskala pada selang kontinu $[1, 5]$ sebagai variabel numerik berskala interval. Tabel~\ref{tab:variabel_respons} merinci keenam komponen vektor respons beserta statistik deskriptif hasil replikasi Python kami dari data mentah asli.
+
+\begin{table}[H]
+\centering
+\caption{Daftar Variabel Respons MTDS-N ($p = 6$) dan Statistik Deskriptif Hasil Replikasi Python}
+\label{tab:variabel_respons}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{c l l c c c}
+\toprule
+\textbf{Notasi} & \textbf{Dimensi MTDS-N (Kode)} & \textbf{Domain Distres} & \textbf{Butir} & \textbf{Pria ($n=308$)} & \textbf{Wanita ($n=298$)} \\
+\midrule
+$Y_1$ & \textit{Depression} (\texttt{DEP}) & Beban Psikologis & 5 & $1,54 \pm 0,64$ & $1,76 \pm 0,78$ \\
+$Y_2$ & \textit{Vigour Reversed} (\texttt{VIG}) & Beban Psikologis & 4 & $2,60 \pm 0,70$ & $2,76 \pm 0,74$ \\
+$Y_3$ & \textit{Physical Symptoms} (\texttt{SYM}) & Keluhan Fisik & 3 & $2,31 \pm 0,81$ & $2,41 \pm 0,81$ \\
+$Y_4$ & \textit{Sleep Disturbances} (\texttt{SLE}) & Keluhan Fisik/Perilaku & 3 & $1,79 \pm 0,90$ & $2,22 \pm 1,09$ \\
+$Y_5$ & \textit{Stress} (\texttt{STR}) & Beban Psikologis & 4 & $2,45 \pm 0,77$ & $2,90 \pm 0,84$ \\
+$Y_6$ & \textit{Fatigue} (\texttt{FAT}) & Keluhan Fisik & 3 & $2,46 \pm 0,82$ & $2,63 \pm 0,93$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsubsection{Faktor Pengelompokan pada Empat Desain MANOVA Dua Arah}
+Peneliti menyusun empat model MANOVA faktorial dua arah antar-subjek yang semuanya menempatkan kategori volume latihan mingguan (\textit{Weekly Training Volume} / TV, Faktor A dengan $a = 3$ taraf: $i=1$ untuk $5$--$10$ jam/minggu, $i=2$ untuk $10$--$15$ jam/minggu, dan $i=3$ untuk $\ge 15$ jam/minggu) bersilangan dengan Faktor B yang berbeda pada tiap model:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Model 1 ($3 \times 2$, $n = 591$):} Volume Latihan $\times$ Jenis Kelamin ($b = 2$: Pria, Wanita).
+    \item \textbf{Model 2 ($3 \times 3$, $n = 593$):} Volume Latihan $\times$ Tingkat Kelas / \textit{School Year} ($b = 3$: Tahun 1, Tahun 2, Tahun 3).
+    \item \textbf{Model 3 ($3 \times 5$, $n = 593$):} Volume Latihan $\times$ Jenis Olahraga ($b = 5$: Sepak Bola, Tim/Bola Lain, Daya Tahan/\textit{Endurance}, Beban Tubuh/\textit{Weight-Bearing}, Olahraga Lain).
+    \item \textbf{Model 4 ($3 \times 2$, $n = 593$):} Volume Latihan $\times$ Program Studi ($b = 2$: Studi Umum/SGS, Olahraga dan Pendidikan Jasmani/SPE).
+\end{enumerate}
+
+\subsubsection{Unit Pengamatan, Ukuran Sampel per Sel, Sumber Data, dan Persiapan Data}
+Unit pengamatan adalah individu atlet pelajar SMA di Norwegia yang mengisi kuesioner elektronik SurveyXact 8.0 di ruang kelas antara Maret dan Mei 2020. Dari 119 sekolah yang diundang, 34 manajemen sekolah menyetujui partisipasi dan 23 sekolah mendistribusikan kuesioner kepada siswa hingga terkumpul $632$ respons awal. Pada tahap persiapan data, peneliti membuang $21$ siswa yang berlatih $\le 4$ jam/minggu serta $3$ siswa yang berlatih $\ge 30$ jam/minggu, menyisakan dataset akhir $N = 608$ atlet pada berkas \texttt{S1\_Dataset\_Hagum\_2022.xlsx}.
+
+Pemeriksaan skrip Python kami pada berkas mentah tersebut menemukan bahwa penulis mengkodekan nilai hilang menggunakan angka \texttt{-999}: terdapat $15$ nilai hilang pada kategori volume latihan, $2$ nilai hilang pada jenis kelamin, dan $1$ nilai hilang pada jenis olahraga (yang beririsan dengan salah satu siswa tanpa data volume latihan). Setelah penghapusan baris bernilai \texttt{-999} per model (\textit{listwise deletion}), ukuran sampel efektif menjadi $n = 591$ untuk Model 1 serta $n = 593$ untuk Model 2, 3, dan 4. Rincian ukuran sampel per sel ($n_{ij}$) tidak dicetak oleh penulis di naskah utama (\textbf{Tidak dilaporkan dalam artikel}), namun berhasil kami ekstraksi penuh dari data mentah dan disajikan pada Tabel~\ref{tab:sampel_sel} untuk dua model yang menghasilkan efek signifikan (Model 1 dan Model 2).
+
+\begin{table}[H]
+\centering
+\caption{Ukuran Sampel per Sel ($n_{ij}$) Hasil Ekstraksi Data Mentah pada Model 1 dan Model 2}
+\label{tab:sampel_sel}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l r r r c r r r r}
+\toprule
+& \multicolumn{3}{c}{\textbf{Model 1: Gender ($n = 591$)}} & & \multicolumn{4}{c}{\textbf{Model 2: Tahun Studi ($n = 593$)}} \\
+\cmidrule{2-4} \cmidrule{6-9}
+\textbf{Volume Latihan (Faktor A)} & \textbf{Pria} & \textbf{Wanita} & \textbf{Total} & & \textbf{Thn 1} & \textbf{Thn 2} & \textbf{Thn 3} & \textbf{Total} \\
+\midrule
+$5\text{--}10$ jam/minggu ($i=1$) & 103 & 110 & \textbf{213} & & 67 & 86 & 60 & \textbf{213} \\
+$10\text{--}15$ jam/minggu ($i=2$) & 89 & 93 & \textbf{182} & & 77 & 70 & 37 & \textbf{184} \\
+$\ge 15$ jam/minggu ($i=3$) & 105 & 91 & \textbf{196} & & 75 & 73 & 48 & \textbf{196} \\
+\midrule
+\textbf{Total Marjinal ($n_{\cdot j}$)} & \textbf{297} & \textbf{294} & \textbf{591} & & \textbf{219} & \textbf{229} & \textbf{145} & \textbf{593} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Model Matematis dan Perumusan Hipotesis}
+
+\subsubsection{Persamaan Model MANOVA Dua Arah dengan Interaksi}
+Mengacu pada Rencher dan Christensen (2012, Bab 6, Bagian 6.5) serta Johnson dan Wichern (2007, Bab 6, Bagian 6.7), setiap model MANOVA dua arah efek tetap pada artikel ini memenuhi persamaan vektor linier:
+\begin{equation}
+    \y_{ijk} = \muv + \alphav_i + \betav_j + \gammav_{ij} + \epsv_{ijk},
+    \quad
+    \begin{cases}
+        i = 1, 2, 3 \quad (a = 3), \\
+        j = 1, \dots, b \quad (b \in \{2, 3, 5\}), \\
+        k = 1, 2, \dots, n_{ij},
+    \end{cases}
+    \label{eq:model_manova}
+\end{equation}
+dengan seluruh suku berupa vektor kolom berdimensi $p \times 1$ ($p = 6$):
+\begin{itemize}[leftmargin=1.5em]
+    \item $\y_{ijk} = (y_{ijk1}, y_{ijk2}, \dots, y_{ijk6})^\top \in \R^{6 \times 1}$ menyatakan vektor skor enam dimensi MTDS-N dari atlet ke-$k$ pada kategori volume latihan ke-$i$ dan kelompok Faktor B ke-$j$.
+    \item $\muv \in \R^{6 \times 1}$ menyatakan vektor rata-rata umum populasi (\textit{grand mean vector}).
+    \item $\alphav_i \in \R^{6 \times 1}$ menyatakan vektor efek utama kategori volume latihan ke-$i$.
+    \item $\betav_j \in \R^{6 \times 1}$ menyatakan vektor efek utama Faktor B taraf ke-$j$ (jenis kelamin, tahun studi, jenis olahraga, atau program studi).
+    \item $\gammav_{ij} \in \R^{6 \times 1}$ menyatakan vektor efek interaksi antara volume latihan ke-$i$ dan Faktor B ke-$j$.
+    \item $\epsv_{ijk} \in \R^{6 \times 1}$ menyatakan vektor galat acak dalam-sel yang diasumsikan saling bebas dan identik mengikuti distribusi normal multivariat $\epsv_{ijk} \overset{\text{i.i.d.}}{\sim} \mathcal{N}_6(\zerov, \Sig)$, dengan matriks kovarians populasi $\Sig \in \R^{6 \times 6}$ definit positif.
+\end{itemize}
+
+Pada skema jumlah kuadrat Tipe III (\textit{Type III SSCP}) yang dipakai SPSS untuk desain ukuran sel tak sama, identifikasi parameter menggunakan kendala bobot setara $\sum_{i=1}^{3} \alphav_i = \zerov$, $\sum_{j=1}^{b} \betav_j = \zerov$, $\sum_{i=1}^{3} \gammav_{ij} = \zerov$ ($\forall j$), dan $\sum_{j=1}^{b} \gammav_{ij} = \zerov$ ($\forall i$). Jenis jumlah kuadrat Tipe III ini berhasil kami konfirmasi melalui kesamaan empat desimal hasil skrip Python terhadap angka SPSS penulis, walaupun pilihan Tipe III tersebut \textbf{Tidak dilaporkan dalam artikel}.
+
+\subsubsection{Perumusan Hipotesis Statistik}
+Dengan mendefinisikan vektor rata-rata populasi sel $\muv_{ij} = \muv + \alphav_i + \betav_j + \gammav_{ij} \in \R^{6 \times 1}$ beserta rata-rata marjinal tak tertimbang $\bar{\muv}_{i\cdot} = \frac{1}{b}\sum_{j=1}^{b}\muv_{ij}$, $\bar{\muv}_{\cdot j} = \frac{1}{3}\sum_{i=1}^{3}\muv_{ij}$, dan $\bar{\muv}_{\cdot\cdot} = \frac{1}{3b}\sum_{i=1}^{3}\sum_{j=1}^{b}\muv_{ij}$, hipotesis pada tiap model terbagi menjadi tiga pasang uji vektor:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Hipotesis Interaksi Volume Latihan $\times$ Faktor B:}
+    \begin{align*}
+        H_{0AB} &: \muv_{ij} - \bar{\muv}_{i\cdot} - \bar{\muv}_{\cdot j} + \bar{\muv}_{\cdot\cdot} = \zerov_{6 \times 1} \quad \forall (i,j) \quad (\text{ekuivalen } \gammav_{ij} = \zerov_{6 \times 1}), \\
+        H_{1AB} &: \text{Terdapat minimal satu sel } (i,j) \text{ dengan } \gammav_{ij} \neq \zerov_{6 \times 1}.
+    \end{align*}
+    \item \textbf{Hipotesis Efek Utama Faktor A (Volume Latihan Mingguan):}
+    \begin{align*}
+        H_{0A} &: \bar{\muv}_{1\cdot} = \bar{\muv}_{2\cdot} = \bar{\muv}_{3\cdot} \quad (\text{ekuivalen } \alphav_1 = \alphav_2 = \alphav_3 = \zerov_{6 \times 1}), \\
+        H_{1A} &: \text{Terdapat minimal satu pasang } i \neq i' \text{ dengan } \bar{\muv}_{i\cdot} \neq \bar{\muv}_{i'\cdot}.
+    \end{align*}
+    \item \textbf{Hipotesis Efek Utama Faktor B (Gender / Tahun Studi / Jenis Olahraga / Program):}
+    \begin{align*}
+        H_{0B} &: \bar{\muv}_{\cdot 1} = \bar{\muv}_{\cdot 2} = \dots = \bar{\muv}_{\cdot b} \quad (\text{ekuivalen } \betav_1 = \dots = \betav_b = \zerov_{6 \times 1}), \\
+        H_{1B} &: \text{Terdapat minimal satu pasang } j \neq j' \text{ dengan } \bar{\muv}_{\cdot j} \neq \bar{\muv}_{\cdot j'}.
+    \end{align*}
+\end{enumerate}
+
+\subsection{Audit Pemeriksaan Asumsi dan Hasil Praktik Diagnostik Python}
+Sebelum memeriksa kelima asumsi klasik, kami mereplikasi matriks korelasi Pearson antar keenam variabel respons pada Gambar~\ref{fig:korelasi} untuk memverifikasi struktur ketergantungan linear. Korelasi bergerak pada rentang moderat ($0,147$ sampai $0,638$) yang ideal bagi MANOVA, kecuali pasangan \textit{Vigour} ($Y_2$) dan \textit{Physical Symptoms} ($Y_3$) yang hampir ortogonal pada pria ($r = -0,002$) maupun wanita ($r = 0,030$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{fig1_matriks_korelasi.png}
+    \caption{Output Python untuk matriks korelasi Pearson enam dimensi MTDS-N dari data mentah asli (segitiga atas: pria $n = 308$; segitiga bawah: wanita $n = 298$).}
+    \label{fig:korelasi}
+\end{figure}
+
+Audit kami terhadap pemeriksaan lima asumsi MANOVA oleh Nyhus Hagum dkk.\ (2022) beserta hasil pengujian ulang di Python mengungkap temuan berikut:
+
+\begin{enumerate}[leftmargin=1.5em, label=(\alph*)]
+    \item \textbf{Independensi Antarunit Pengamatan.} \\
+    Pengujian maupun diskusi asumsi independensi galat antar-atlet \textbf{Tidak dilaporkan dalam artikel}. Padahal Bagian \textit{Instruments and procedures} mencatat bahwa data dikumpulkan dari siswa yang tersebar di 23 hingga 34 sekolah menengah atas dan pengisian kuesioner berlangsung serentak di dalam ruang kelas masing-masing sekolah. Atlet dari sekolah yang sama berbagi pelatih sekolah, jadwal latihan pagi, fasilitas fisik, dan iklim akademik serupa, yang menciptakan struktur data tersarang (\textit{nested/clustered data}). Kolom kode sekolah (\textit{school name}) yang disebut peneliti ada di dalam kuesioner justru dihapus dari berkas publik \texttt{S1\_Dataset\_Hagum\_2022.xlsx} (hanya tersisa kolom wilayah \texttt{Region}), sehingga korelasi intrakelas tingkat sekolah tidak diestimasi.
+
+    \item \textbf{Normalitas Multivariat.} \\
+    Pada naskah utama dan suplemen \texttt{S1 File}, penulis hanya menjalankan uji normalitas univariat Shapiro-Wilk dan Kolmogorov-Smirnov (yang semuanya menolak normalitas pada $p < 0,001$) serta memeriksa \textit{Normal Q-Q plot} satu dimensi per variabel. Uji normalitas multivariat formal di ruang $\R^6$ (seperti kemencengan dan keruncingan Mardia atau uji Henze-Zirkler) \textbf{Tidak dilaporkan dalam artikel}. Untuk menutup celah tersebut, kami menjalankan uji Mardia (1970) pada vektor residu dalam-sel $\hat{\epsv}_{ijk} = \y_{ijk} - \ybar_{ij\cdot}$ Model 1 ($n = 591, p = 6$) di Python. Hasilnya menolak kenormalan multivariat pada kemencengan Mardia ($b_{1,6} = 5,04$; $\chi^2(56) = 499,31$; $p < 0,001$, dengan derajat bebas $\frac{1}{6}(6)(7)(8) = 56$) maupun keruncingan Mardia ($b_{2,6} = 55,14$ lawan nilai harapan normal $p(p+2) = 48$; $z = 8,85$; $p < 0,001$). Lengkungan ke atas ekor titik-titik residu pada \textit{Chi-Square Q-Q Plot} Gambar~\ref{fig:mahalanobis}(a) memvisualisasikan ekor distribusi yang lebih berat daripada distribusi normal multivariat $\mathcal{N}_6(\zerov, \Sig)$.
+
+    \item \textbf{Pencilan Multivariat.} \\
+    Deteksi pencilan multivariat di ruang $\R^6$ menggunakan jarak kuadrat Mahalanobis $D_i^2$ \textbf{Tidak dilaporkan dalam artikel}. Peneliti hanya menyaring 3 atlet melalui batas satu dimensi pada variabel prediktor jam latihan ($\ge 30$ jam/minggu), lalu menulis di \texttt{S1 File} bahwa pencilan pada variabel respons diabaikan karena rentang skala Likert sempit ($1$ sampai $5$). Praktik Python kami pada Gambar~\ref{fig:mahalanobis}(b) membuktikan kekeliruan klaim tersebut: perhitungan $D_i^2 = \hat{\epsv}_i^\top \Smat_{\text{pool}}^{-1} \hat{\epsv}_i$ menemukan \textbf{5 atlet pencilan multivariat ekstrem} yang melampaui nilai kritis $\chi^2_{6;\,0,001} = 22,46$ (ID 3, ID 68 dengan $D^2 = 41,14$, ID 86, ID 272, dan ID 474). Seorang responden tetap menjadi pencilan multivariat dalam rentang skor $1$--$5$ ketika ia memiliki kombinasi skor yang berlawanan dengan struktur kovarians populasi, contohnya Atlet ID 3 yang mencatat skor depresi $4,40$ namun gejala fisik hanya $1,33$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_diagnostik_mahalanobis_mardia.png}
+    \caption{Output Python untuk diagnostik yang dilewatkan penulis jurnal: (a) \textit{Chi-Square Q-Q plot} jarak Mahalanobis residu dan uji Mardia; (b) deteksi 5 pencilan multivariat ($D^2 > 22,46$).}
+    \label{fig:mahalanobis}
+\end{figure}
+
+    \item \textbf{Homogenitas Matriks Kovarians Populasi (Uji Box's $M$).} \\
+    Penulis menetapkan aturan keputusan bahwa homogenitas kovarians dievaluasi melalui uji Box's $M$ (Rencher \& Christensen, 2012, Bab 7, Bagian 7.3) pada ambang kritis $\alpha = 0,001$ bagi sampel berukuran besar. Namun angka nilai statistik Box's $M$, nilai $F$, derajat bebas, dan nilai-$p$ eksak untuk keempat model MANOVA \textbf{Tidak dilaporkan dalam artikel} (penulis hanya menulis kalimat kualitatif $p > 0,001$ di \texttt{S2 File} beserta rentang log-determinan $-5,22$ sampai $-3,01$ dan $\ln|\Smat_{\text{pool}}| = -3,51$ pada Model 2).
+
+    Praktik Python kami merekonstruksi seluruh angka uji Box's $M$ yang disembunyikan tersebut pada Gambar~\ref{fig:boxm}(a):
+    \begin{itemize}[leftmargin=1.3em]
+        \item \textbf{Model 1 ($3 \times 2$, $k=6$ sel):} $\text{Box's } M = 139,55$; $F(105,\ 528327,4) = 1,295$; $p = 0,0227$.
+        \item \textbf{Model 2 ($3 \times 3$, $k=9$ sel):} $\text{Box's } M = 222,59$; $F(168,\ 244543,3) = 1,273$; $p = 0,0097$ (dengan rentang $\ln|\Smat_{ij}|$ tepat $-5,22$ sampai $-3,01$ dan $\ln|\Smat_{\text{pool}}| = -3,51$ pada Gambar~\ref{fig:boxm}(b), cocok 100\% dengan catatan \texttt{S2 File} penulis).
+        \item \textbf{Model 3 ($3 \times 5$, $k=15$ sel):} $\text{Box's } M = 413,88$; $F(294,\ 23898,3) = 1,240$; $p = 0,0033$.
+        \item \textbf{Model 4 ($3 \times 2$, $k=6$ sel):} $\text{Box's } M = 167,29$; $F(105,\ 437906,0) = 1,551$; $p = 0,0003 < 0,001$.
+    \end{itemize}
+    Rekonstruksi ini menjelaskan mengapa Tabel 4 artikel beralih dari Wilks' Lambda (Model 1--3) ke Pillai's Trace khusus pada Model 4 ($p = 0,0003 < 0,001$), sekaligus membuktikan bahwa pada taraf klasik $\alpha = 0,05$ keempat model sebenarnya menolak kesamaan matriks kovarians ($p < 0,05$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig3_boxm_log_determinan.png}
+    \caption{Output Python untuk audit homogenitas matriks kovarians: (a) perbandingan nilai-$p$ uji Box's $M$ keempat model terhadap ambang $\alpha = 0,05$ dan $\alpha = 0,001$; (b) sebaran $\ln|\Smat_{ij}|$ terhadap ukuran sel $n_{ij}$ pada Model 2.}
+    \label{fig:boxm}
+\end{figure}
+
+    \item \textbf{Kecukupan Ukuran Sampel dan Derajat Bebas Galat terhadap Dimensi $p = 6$.} \\
+    Derajat bebas galat keempat model berada pada kisaran $\nu_E \in [578, 587] \gg p = 6$, menjamin matriks $\E$ definit positif dan dapat diinversi. Seluruh sel pada keempat model juga memenuhi syarat nonsingularitas matriks kovarians sel $n_{ij} > p = 6$: sel terkecil terdapat pada Model 2 ($n_{23} = 37$) dan Model 3 (\textit{5--10h} $\times$ \textit{Other sports}, $n_{15} = 10 > 6$).
+\end{enumerate}
+
+% ============================================================================
+% BAGIAN C. HASIL DAN PEMBAHASAN
+% ============================================================================
+\section{Hasil dan Pembahasan}
+
+\subsection{Analisis dan Statistik Uji Multivariat}
+
+\subsubsection{Representasi Matriks Variasi Antarkelompok ($\Hm$) dan Dalam Kelompok ($\E$)}
+Dalam setiap model faktorial Persamaan~\eqref{eq:model_manova}, matriks SSCP galat dalam-sel $\E \in \R^{6 \times 6}$ mengukur dispersi residu gabungan keenam dimensi MTDS-N setelah pengaruh perlakuan dikeluarkan, sedangkan matriks hipotesis Tipe III $\Hm_{\text{efek}} \in \R^{6 \times 6}$ mengukur variasi vektor rata-rata antarkelompok:
+\begin{align*}
+    \E &= \sum_{i=1}^{3}\sum_{j=1}^{b}\sum_{k=1}^{n_{ij}}(\y_{ijk} - \ybar_{ij\cdot})(\y_{ijk} - \ybar_{ij\cdot})^\top, \\
+    \Hm_{\text{efek}} &= (\mathbf{C}\hat{\mathbf{B}})^\top \bigl[\mathbf{C}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{C}^\top\bigr]^{-1}(\mathbf{C}\hat{\mathbf{B}}).
+\end{align*}
+Elemen-elemen matriks $\Hm$ dan $\E$ serta nilai eigen $\lambda_m$ dari $\E^{-1}\Hm$ \textbf{Tidak dilaporkan dalam artikel}. Sebagai bukti konkret dari praktik komputasi Python kami pada Model 1 ($n = 591, \nu_E = 585$), matriks $\E$ dan matriks hipotesis efek jenis kelamin $\Hm_{\text{Gender}}$ ($\nu_H = 1$, berperingkat $1$) diperoleh sebesar:
+{\small
+\begin{align*}
+\E &=
+\begin{pmatrix}
+294,86 & 70,35 & 71,99 & 147,59 & 185,45 & 166,73 \\
+70,35 & 304,70 & 6,38 & 81,07 & 67,93 & 77,35 \\
+71,99 & 6,38 & 380,69 & 111,31 & 85,44 & 141,67 \\
+147,59 & 81,07 & 111,31 & 588,55 & 157,57 & 215,09 \\
+185,45 & 67,93 & 85,44 & 157,57 & 378,10 & 190,14 \\
+166,73 & 77,35 & 141,67 & 215,09 & 190,14 & 447,79
+\end{pmatrix}, \\[0.35cm]
+\Hm_{\text{Gender}} &=
+\begin{pmatrix}
+7,04 & 5,29 & 3,20 & 13,85 & 15,09 & 5,36 \\
+5,29 & 3,97 & 2,40 & 10,40 & 11,33 & 4,02 \\
+3,20 & 2,40 & 1,45 & 6,29 & 6,85 & 2,43 \\
+13,85 & 10,40 & 6,29 & 27,25 & 29,69 & 10,55 \\
+15,09 & 11,33 & 6,85 & 29,69 & 32,34 & 11,49 \\
+5,36 & 4,02 & 2,43 & 10,55 & 11,49 & 4,08
+\end{pmatrix}.
+\end{align*}
+}
+Terlihat jelas pada diagonal $\Hm_{\text{Gender}}$ bahwa variasi antarkelamin terkonsentrasi pada komponen ke-5 (\textit{Stress}, $h_{55} = 32,34$) dan komponen ke-4 (\textit{Sleep Disturbances}, $h_{44} = 27,25$), sedangkan komponen ke-3 (\textit{Physical Symptoms}, $h_{33} = 1,45$) nyaris tidak menyumbang pemisahan.
+
+\subsubsection{Perbandingan Statistik Uji Artikel vs.\ Replikasi Python dan Audit Salah Ketik Tabel 4}
+Misalkan $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_s \ge 0$ menyatakan nilai-nilai eigen tak-nol dari $\E^{-1}\Hm$ dengan $s = \min(p, \nu_H)$. Keempat statistik uji multivariat klasik merupakan fungsi dari nilai eigen tersebut (Rencher \& Christensen, 2012, Bab 6, Bagian 6.1--6.2):
+\begin{equation}
+    \Lambda = \prod_{m=1}^{s} \frac{1}{1 + \lambda_m}, \quad
+    V^{(s)} = \sum_{m=1}^{s} \frac{\lambda_m}{1 + \lambda_m}, \quad
+    U^{(s)} = \sum_{m=1}^{s} \lambda_m, \quad
+    \theta_{\text{SPSS}} = \lambda_1.
+    \label{eq:four_stats}
+\end{equation}
+Penulis hanya melaporkan Wilks' Lambda $\Lambda$ pada Model 1--3 dan Pillai's Trace $V^{(s)}$ pada Model 4, sedangkan ukuran efek multivariat ($\eta_p^2$) serta ketiga statistik pendamping lainnya \textbf{Tidak dilaporkan dalam artikel}. Tabel~\ref{tab:replikasi_manova} menyandingkan angka Tabel 4 artikel dengan hasil replikasi Python kami pada keempat model.
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan Hasil MANOVA Artikel Nyhus Hagum dkk.\ (2022) dengan Replikasi Eksak Python}
+\label{tab:replikasi_manova}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l c c c c c}
+\toprule
+\textbf{Model} & \textbf{Efek} & \textbf{Kriteria} & \textbf{Statistik} & \textbf{$F$ ($df_1,\ df_2$) Artikel} & \textbf{$F$ ($df_1,\ df_2$) Python} & \textbf{$p$ ($\lambda_1$ Eigen)} \\
+\midrule
+1 ($n=591$) & TV & $\Lambda$ & $0,9760$ & $1,18$ ($12,\ \mathbf{116,00}^{*}$) & $1,1808$ ($12,\ 1160,00$) & $0,2916$ ($0,0237$) \\
+ & Gender & $\Lambda$ & $0,8993$ & $\mathbf{1,82}^{*}$ ($6,\ \mathbf{58,00}^{*}$) & $10,8193$ ($6,\ 580,00$) & $<0,0001$ ($0,1119$) \\
+ & TV $\times$ Gender & $\Lambda$ & $0,9792$ & $1,02$ ($12,\ \mathbf{116,00}^{*}$) & $1,0194$ ($12,\ 1160,00$) & $0,4281$ ($0,0136$) \\
+\midrule
+2 ($n=593$) & TV & $\Lambda$ & $0,9771$ & $1,12$ ($12,\ 1158,00$) & $1,1236$ ($12,\ 1158,00$) & $0,3363$ ($0,0226$) \\
+ & Tahun Studi (SY) & $\Lambda$ & $0,9784$ & $1,06$ ($12,\ 1158,00$) & $1,0589$ ($12,\ 1158,00$) & $0,3918$ ($0,0183$) \\
+ & TV $\times$ SY & $\Lambda$ & $0,9391$ & $1,53$ ($24,\ 2021,10$) & $1,5311$ ($24,\ 2021,10$) & $0,0478$ ($0,0409$) \\
+\midrule
+3 ($n=593$) & TV & $\Lambda$ & $0,9783$ & $1,05$ ($12,\ 1146,00$) & $1,0524$ ($12,\ 1146,00$) & $0,3977$ ($0,0213$) \\
+ & Cabang Olahraga & $\Lambda$ & $0,9425$ & $1,43$ ($24,\ \mathbf{200,17}^{*}$) & $1,4275$ ($24,\ 2000,17$) & $0,0819$ ($0,0322$) \\
+ & TV $\times$ Olahraga & $\Lambda$ & $0,9306$ & $0,87$ ($48,\ 2823,46$) & $0,8668$ ($48,\ 2823,46$) & $0,7295$ ($0,0220$) \\
+\midrule
+4 ($n=593$) & TV & $V^{(2)}$ & $0,0238$ & $1,17$ ($12,\ 1166,00$) & $1,1692$ ($12,\ 1166,00$) & $0,3003$ ($0,0238$) \\
+ & Program Studi & $V^{(1)}$ & $0,0041$ & $0,40$ ($6,\ 582,00$) & $0,4040$ ($6,\ 582,00$) & $0,8765$ ($0,0042$) \\
+ & TV $\times$ Program & $V^{(2)}$ & $0,0221$ & $1,09$ ($12,\ 1166,00$) & $1,0854$ ($12,\ 1166,00$) & $0,3685$ ($0,0165$) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{3pt}
+\par{\footnotesize\noindent $^{*}$Cetak tebal menandai lima kesalahan salin digit \texttt{0} oleh penulis di Tabel 4 jurnal \textit{PLOS ONE} (ditambah salah ketik $F=1,28$ serta $p=0,442$ di teks halaman hasil).\par}
+\end{table}
+
+\textbf{Interpretasi Multivariat dan Temuan Forensik Replikasi:}
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Pembuktian Lima Salah Ketik di Tabel 4 dan Dua Salah Ketik di Teks Jurnal:} Replikasi Python membuktikan bahwa kode Tipe III kami cocok hingga empat tempat desimal dengan seluruh nilai $\Lambda$, $V^{(s)}$, dan nilai-$p$ penulis, sekaligus membongkar salah ketik di Tabel 4 artikel terbitan \textit{PLOS ONE}: pada Model 1 derajat bebas galat tercetak $116,00$ dan $58,00$ (kehilangan satu digit nol dari $1160,00$ dan $580,00$), nilai $F$ efek \textit{Gender} tercetak $1,82$ (kehilangan angka nol dari $10,82$), serta pada Model 3 derajat bebas galat cabang olahraga tercetak $200,17$ (seharusnya $2000,17$). Di dalam paragraf teks halaman hasil, penulis juga salah mengetik $F(12, 1160) = 1,28$ untuk efek TV (seharusnya $1,18$) dan $p = 0,442$ untuk interaksi TV $\times$ Gender (seharusnya $p = 0,428$).
+    \item \textbf{Efek Utama Jenis Kelamin pada Model 1 ($\Lambda = 0,8993$; $F(6, 580) = 10,82$; $p < 0,0001$):} Karena $\nu_H = 1 \implies s = 1$, matriks $\E^{-1}\Hm_{\text{Gender}}$ memiliki tepat satu nilai eigen tak-nol $\lambda_1 = 0,111924$. Keempat statistik multivariat menghasilkan nilai $F = \lambda_1 \frac{\nu_E - p + 1}{p} = 0,111924 \times \frac{580}{6} = 10,8193$ yang identik, dengan proporsi keragaman kanonik $\eta_p^2 = \frac{\lambda_1}{1 + \lambda_1} = 1 - \Lambda = 0,1007$ ($10,07\%$). Vektor rata-rata distres latihan atlet wanita dan pria terpisah nyata di ruang $\R^6$.
+    \item \textbf{Interaksi Multivariat Volume Latihan $\times$ Tahun Studi pada Model 2 ($\Lambda = 0,9391$; $p = 0,0478$):} Dengan $\nu_H = 4 \implies s = 4$, keempat nilai eigen $\E^{-1}\Hm_{AB}$ adalah $\lambda_1 = 0,0409$, $\lambda_2 = 0,0163$, $\lambda_3 = 0,0050$, dan $\lambda_4 = 0,0016$. Penolakan tipis $H_{0AB}$ pada $\alpha = 0,05$ menyatakan bahwa selisih vektor distres antar-kategori jam latihan mingguan tidak sejajar di sepanjang Tahun 1, Tahun 2, dan Tahun 3 SMA. Perbandingan keempat statistik multivariat di Python menghasilkan nilai-$p$ yang nyaris menyentuh ambang batas $0,05$: Wilks' $\Lambda = 0,9391$ ($p = 0,0478$), Pillai's $V^{(4)} = 0,0619$ ($F(24, 2328) = 1,5252$; $p = 0,0491$), dan Lawley-Hotelling $U^{(4)} = 0,0638$ ($F(24, 2310) = 1,5356$; $p = 0,0465$), sedangkan batas atas Roy's Largest Root memberi $F(6, 582) = 3,9672$ ($p = 0,0007$) karena akar pertama menyerap $\frac{0,0409}{0,0638} = 64,1\%$ jejak variasi interaksi.
+\end{enumerate}
+
+\subsection{Analisis Lanjutan (Post-Hoc): Replikasi Analisis Fungsi Diskriminan (DDA)}
+Nyhus Hagum dkk.\ (2022) menerapkan tindak lanjut multivariat yang selaras dengan anjuran Barton dkk.\ (2016) serta Rencher dan Christensen (2012, Bab 8, Bagian 8.5 dan 8.7), yaitu \textbf{Analisis Fungsi Diskriminan Deskriptif (DDA)}, untuk mengidentifikasi kombinasi linear $\mathbf{z} = \mathbf{a}^\top \y$ pembeda kelompok tanpa mengabaikan korelasi antarrespons:
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Replikasi DDA pada Efek Utama Jenis Kelamin ($n = 606$):} Skrip Python kami menghitung vektor eigen diskriminan $\mathbf{a} \propto \Smat_{\text{within}}^{-1}(\ybar_{\text{Wanita}} - \ybar_{\text{Pria}})$ dan mereplikasi seluruh angka Tabel 5 jurnal hingga dua desimal pada Tabel~\ref{tab:dda_gender} serta Gambar~\ref{fig:dda_gender}. Fungsi diskriminan tunggal menjelaskan $R_c^2 = 1 - 0,9048 = 9,52\%$ varians komposit ($\Lambda = 0,9048$; transformasi Bartlett $\chi^2(6) = 60,140$; $p < 0,0001$). Perbandingan antara bobot fungsi terstandar ($b^*$) dan koefisien struktur ($r_s$) pada Gambar~\ref{fig:dda_gender}(a) menyingkap efek penekanan kolinearitas (\textit{collinearity suppression}): dimensi \textit{Stress} ($b^* = 0,86$; $r_s = 0,87$; $r_s^2 = 76,4\%$) dan \textit{Sleep Disturbances} ($b^* = 0,50$; $r_s = 0,66$; $r_s^2 = 44,2\%$) menguasai pemisahan antara atlet wanita dan pria, sedangkan \textit{Depression} memiliki bobot unik mendekati nol ($b^* = -0,07$) meskipun berkorelasi struktur moderat ($r_s = 0,47$; $r_s^2 = 22,1\%$) karena variansnya telah terwakili oleh \textit{Stress} ($r = 0,638$ pada wanita). Pengujian ANOVA satu arah pada skor diskriminan tersimpan memisahkan sentroid wanita ($\bar{z}_W = 0,33 \pm 1,05$) di atas sentroid pria ($\bar{z}_P = -0,32 \pm 0,95$) dengan $F(1, 604) = 63,57$, $p < 0,001$, dan ukuran efek Cohen's $d = 0,65$ (catatan audit: penulis salah menulis derajat bebas galat $F(1, 607) = 63,57$ di teks karena melupakan 2 data hilang jenis kelamin serta pengurangan 2 parameter rata-rata).
+
+\begin{table}[H]
+\centering
+\caption{Replikasi Python atas Tabel 5 Jurnal: Kontribusi Variabel MTDS-N pada Fungsi Diskriminan Gender ($n = 606$)}
+\label{tab:dda_gender}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c c}
+\toprule
+\textbf{Variabel Respons} & \textbf{$b^*$ (Artikel)} & \textbf{$b^*$ (Python)} & \textbf{$r_s$ (Artikel)} & \textbf{$r_s$ (Python)} & \textbf{$r_s^2$ (Python)} & \textbf{Koef.\ Mentah ($a_j$)} \\
+\midrule
+\textit{Depression} ($Y_1$) & $-0,07$ & $-0,0741$ & $0,47$ & $0,4706$ & $0,2215$ & $-0,1042$ \\
+\textit{Vigour Reversed} ($Y_2$) & $0,14$ & $0,1362$ & $0,33$ & $0,3269$ & $0,1069$ & $0,1888$ \\
+\textit{Physical Symptoms} ($Y_3$) & $0,00$ & $0,0003$ & $0,18$ & $0,1842$ & $0,0339$ & $0,0003$ \\
+\textit{Sleep Disturbances} ($Y_4$) & $0,50$ & $0,5041$ & $0,67$ & $0,6647$ & $0,4418$ & $0,5043$ \\
+\textit{Stress} ($Y_5$) & $0,86$ & $0,8551$ & $0,87$ & $0,8738$ & $0,7635$ & $1,0669$ \\
+\textit{Fatigue} ($Y_6$) & $-0,30$ & $-0,3016$ & $0,31$ & $0,3050$ & $0,0930$ & $-0,3442$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig4_dda_gender.png}
+    \caption{Output Python untuk Analisis Fungsi Diskriminan (DDA) faktor Gender: (a) perbandingan koefisien fungsi terstandar $b^*$ dan koefisien struktur $r_s$; (b) pemisahan distribusi skor komposit diskriminan atlet pria dan wanita ($d = 0,65$).}
+    \label{fig:dda_gender}
+\end{figure}
+
+    \item \textbf{Replikasi Tindak Lanjut Interaksi Volume Latihan $\times$ Tahun Studi ($n = 593$):} Untuk menindaklanjuti interaksi Model 2, penulis membentuk skor komposit diskriminan interaksi (\texttt{intcomp}, dengan kontribusi utama \textit{Physical Symptoms} $r_s^2 = 47\%$ dan \textit{Sleep Disturbances} $r_s^2 = 24\%$), lalu menjalankan ANOVA efek sederhana (\textit{simple effects}) berpenyesuaian Bonferroni ($\alpha^* = 0,05 / 3 = 0,0167$). Gambar~\ref{fig:interaksi}(a) mereplikasi grafik interaksi tersebut dari kolom \texttt{intcomp} asli penulis: pada beban latihan ringan ($5$--$10$ jam/minggu), atlet Tahun 1 mencatat distres komposit lebih rendah daripada atlet Tahun 2 ($-0,31 \pm 0,92$ lawan $0,17 \pm 1,01$; $p = 0,003$; $d = 0,48$), tetapi pada beban latihan berat ($\ge 15$ jam/minggu), pola tersebut berbalik tajam di mana atlet Tahun 1 mengalami lonjakan distres tertinggi dibanding Tahun 2 ($0,33 \pm 1,00$ lawan $-0,26 \pm 1,18$; $p < 0,001$; $d = 0,54$). Gambar~\ref{fig:interaksi}(b) memperlihatkan pola persilangan serupa pada subskala \textit{Physical Symptoms} ($Y_3$).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig5_interaksi_tv_schoolyear.png}
+    \caption{Output Python untuk plot profil interaksi Volume Latihan $\times$ Tahun Studi beserta selang kepercayaan 95\%: (a) skor komposit interaksi DDA (\texttt{intcomp}); (b) rata-rata subskala \textit{Physical Symptoms} ($Y_3$).}
+    \label{fig:interaksi}
+\end{figure}
+
+% ============================================================================
+% BAGIAN D. IMPLEMENTASI DAN KESIMPULAN KRITIS
+% ============================================================================
+\section{Implementasi dan Kesimpulan Kritis}
+
+\subsection{Implementasi dan Dampak Praktis Hasil Penelitian}
+Hasil penelitian Nyhus Hagum dkk.\ (2022) memberi panduan operasional bagi pelatih klub, guru olahraga sekolah menengah, dan tim medis olahraga remaja. Pertama, kesenjangan skor komposit distres pada atlet pelajar wanita ($d = 0,65$), yang didorong oleh beban stres psikologis ($r_s^2 = 76,4\%$) dan gangguan tidur ($r_s^2 = 44,2\%$) terlepas dari volume jam latihan mingguan, menuntut pemantauan beban psikologis serta kualitas tidur terjadwal menggunakan kuesioner singkat MTDS-N pada atlet remaja putri selama fase pubertas. Kedua, lonjakan keluhan fisik pada siswa Tahun 1 (usia transisi 16 tahun masuk SMA) yang langsung menjalani volume latihan $\ge 15$ jam/minggu mengindikasikan perlunya periodisasi beban latihan bertahap saat atlet bertransisi dari sekolah menengah pertama ke program olahraga sekolah menengah atas.
+
+\subsection{Evaluasi Kritis Metodologis Jurnal}
+
+\subsubsection{Kelayakan Substantif dan Statistik Penggabungan Variabel Respons}
+Dari sisi substantif, keenam subskala MTDS-N layak digabungkan sebagai vektor $\y \in \R^{6 \times 1}$ karena mewakili sindrom distres latihan psikofisiologis terpadu menurut kerangka \textit{General Adaptation Syndrome} dan teori \textit{Stimulus-Fatigue-Recovery-Adaptation}. Dari sisi statistik, replikasi matriks korelasi pada Gambar~\ref{fig:korelasi} menunjukkan ketergantungan linear positif moderat ($r \in [0,20;\ 0,64]$) di antara lima subskala, tanpa gejala multikolinearitas ekstrem ($r < 0,80$). Satu celah yang luput dikaji penulis adalah ketiadaan korelasi linear antara \textit{Vigour Reversed} ($Y_2$) dan \textit{Physical Symptoms} ($Y_3$) baik pada pria ($r = -0,002$) maupun wanita ($r = 0,030$). Dimensi $Y_2$ dan $Y_3$ praktis saling ortogonal, namun penulis tetap menggabungkan keduanya tanpa menguji apakah subvektor beban psikologis dan subvektor keluhan fisik lebih tepat diuji melalui pengujian subvektor terpisah (Rencher \& Christensen, 2012, Bab 6, Bagian 6.11).
+
+\subsubsection{Ketepatan Desain dan Spesifikasi Model}
+Spesifikasi model penelitian mengandung dua kelemahan struktural utama:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Inflasi Laju Galat Tipe I Akibat Empat MANOVA Faktorial Terpisah:} Alih-alih mengestimasi satu model linier umum multivariat terpadu (\textit{Multivariate General Linear Model}) yang menyertakan seluruh prediktor relevan sekaligus, penulis memecah analisis menjadi empat MANOVA dua arah terpisah pada sampel yang sama ($n = 591\text{--}593$) dan menguji efek utama volume latihan empat kali berturut-turut. Tanpa koreksi Bonferroni lintas empat keluarga MANOVA ($\alpha_{\text{model}} = 0,05 / 4 = 0,0125$), peluang positif palsu kumulatif meningkat tajam. Efek interaksi Volume Latihan $\times$ Tahun Studi pada Model 2 yang memiliki nilai $p = 0,0478$ langsung kehilangan signifikansinya apabila diterapkan koreksi multikomparasi antar-model.
+    \item \textbf{Diskretisasi Prediktor Kontinu Jam Latihan Mingguan:} Variabel \texttt{Training hours} di dalam dataset asli terukur pada skala rasio kontinu ($4,5$ sampai $29$ jam/minggu). Peneliti memotong variabel kontinu ini menjadi tiga selang kategori ($5$--$10$, $10$--$15$, dan $\ge 15$ jam) agar masuk ke dalam format faktor MANOVA. Pemotongan ini membuang variasi jam latihan di dalam tiap kategori (atlet yang berlatih $15$ jam diperlakukan identik dengan atlet yang berlatih $28$ jam) dan menurunkan daya deteksi kemiringan dosis-respons (\textit{dose-response slope}) yang dapat diestimasi langsung melalui Regresi Linear Multivariat atau MANCOVA. Selain itu, spesifikasi dekomposisi SSCP Tipe III \textbf{Tidak dilaporkan dalam artikel}.
+\end{enumerate}
+
+\subsubsection{Kecukupan Uji Asumsi}
+Audit berbasis Rencher dan Christensen (2012) serta praktik Python pada data asli mengungkap tiga kelemahan serius pada pemeriksaan asumsi:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Pengabaian Struktur Klaster Sekolah pada Asumsi Independensi:} Rencher dan Christensen (2012, Bab 6, Bagian 6.7) menempatkan independensi antarunit pengamatan sebagai asumsi krusial dalam MANOVA karena korelasi positif intrakelas ($\rho_{\text{ICC}} > 0$) membuat taksiran matriks $\E$ bias ke bawah dan memperbesar rasio statistik $F$. Penarikan 608 siswa dari 23--34 sekolah yang mengisi kuesioner di dalam kelas menciptakan pengelompokan alami tingkat sekolah, namun pengujian efek acak sekolah maupun penghitungan ICC \textbf{Tidak dilaporkan dalam artikel} (bahkan identitas sekolah dihapus dari data mentah).
+    \item \textbf{Penggantian Uji Normalitas Multivariat dengan Uji Univariat:} Penulis mereduksi pengujian normalitas multivariat menjadi uji Shapiro-Wilk dan Q-Q plot satu dimensi per variabel (\texttt{S1 File}). Kenormalan marjinal enam variabel satu demi satu gagal menjamin kenormalan bersama di ruang $\R^6$ (Johnson \& Wichern, 2007, Bab 4). Uji Mardia yang kami jalankan di Python membuktikan bahwa residu dalam-sel menyimpang kuat dari normalitas multivariat pada kemencengan ($b_{1,6} = 5,04$; $p < 0,001$) maupun keruncingan ($b_{2,6} = 55,14$; $p < 0,001$).
+    \item \textbf{Kerapuhan Temuan Interaksi terhadap Pencilan Multivariat dan Ketergantungan pada Ambang Box's $M$ $p < 0,001$:} Angka statistik Box's $M$ untuk keempat model serta pengujian jarak Mahalanobis \textbf{Tidak dilaporkan dalam artikel}. Replikasi Python kami membuktikan dua fakta tajam: pertama, keempat model sebenarnya menolak homogenitas matriks kovarians pada $\alpha = 0,05$ ($p \in [0,0003;\ 0,0227]$, Gambar~\ref{fig:boxm}(a)), tetapi penulis meloloskan Model 1--3 lewat ambang longgar $p < 0,001$; kedua, ketika kami menjalankan uji sensitivitas dengan membuang 4 pencilan multivariat Mahalanobis ($D_i^2 > 22,46$) pada Model 2 ($n$ turun dari $593$ menjadi $589$), statistik interaksi Volume Latihan $\times$ Tahun Studi melemah menjadi $\Lambda = 0,9406$, $F(24,\ 2007,15) = 1,480$, dengan \textbf{$p = 0,0627 > 0,05$} (tidak lagi signifikan!). Artinya, salah satu dari dua temuan utama artikel ini bergantung pada keberadaan 4 observasi pencilan multivariat yang diabaikan penulis.
+\end{enumerate}
+
+\subsubsection{Ketepatan Pemilihan Statistik Uji}
+Aturan pra-spesifikasi penulis untuk memakai Wilks' Lambda sebagai kriteria baku dan beralih ke Pillai's Trace ketika uji Box's $M$ signifikan pada $p < 0,001$ (terealisasi pada Model 4 di Tabel 4) menunjukkan kesadaran metodologis yang lebih baik dibandingkan banyak studi terapan yang hanya mengutip satu statistik tanpa dasar. Meskipun demikian, evaluasi Rencher dan Christensen (2012) serta Olson (1976) memberikan dua catatan korektif:
+\begin{enumerate}[leftmargin=1.5em]
+    \item Pada Model 2 ($3 \times 3$) dan Model 3 ($3 \times 5$), ukuran sampel antarsel cukup timpang ($n_{ij}$ berkisar dari $37$ hingga $86$ pada Model 2, serta dari $10$ hingga $120$ pada Model 3), disertai penolakan normalitas multivariat Mardia ($p < 0,001$) dan nilai-$p$ Box's $M$ yang sudah berada di bawah $0,01$ ($p = 0,0097$ pada Model 2; $p = 0,0033$ pada Model 3). Dalam kondisi ketidaknormalan ekor berat yang berpadu dengan ketimpangan ukuran sel dan kecenderungan heterogenitas kovarians tersebut, pemakaian \textbf{Pillai's Trace} di keempat model sekaligus lebih kokoh daripada mempertahankan Wilks' Lambda pada Model 1--3.
+    \item Pada efek interaksi Model 2, replikasi Python kami menunjukkan bahwa peralihan dari Wilks' Lambda ($p = 0,0478$) ke Pillai's Trace ($V^{(4)} = 0,0619$; $p = 0,0491$) semakin mendekatkan nilai-$p$ ke batas penolakan $0,05$, menandakan bukti empiris interaksi tersebut berada di zona ambang yang rapuh.
+\end{enumerate}
+
+\subsubsection{Validitas Kesimpulan}
+Kesimpulan penulis mengenai kerentanan distres psikologis dan gangguan tidur pada atlet pelajar wanita ($p < 0,0001$; $\Lambda = 0,8993$; Cohen's $d = 0,65$) berdiri kokoh, tahan terhadap pemilihan keempat statistik uji maupun penghapusan pencilan multivariat, serta didukung oleh interpretasi koefisien struktur DDA yang tepat. Sebaliknya, kesimpulan penulis mengenai efek interaksi antara volume latihan mingguan dan tingkat tahun studi melampaui kekuatan bukti data karena tiga alasan:
+\begin{enumerate}[leftmargin=1.5em]
+    \item Efek interaksi tersebut hanya mencatat $p = 0,0478$ tanpa koreksi pengujian berulang atas empat model MANOVA, menjelaskan hanya $R_c^2 = 6\%$ varians komposit ($\eta_p^2$ per dimensi hanya $1,56\%$), dan langsung gugur menjadi tidak signifikan ($p = 0,0627$) begitu 4 pencilan multivariat Mahalanobis disisihkan dalam praktik Python kami.
+    \item Desain penelitian bersifat potong-lintang (\textit{cross-sectional}) pada satu jendela waktu awal pandemi COVID-19 di Norwegia (Maret--Mei 2020), namun penulis membangun hipotesis pembahasan mengenai ``proses adaptasi fisiologis atlet dari Tahun 1 ke Tahun 2'' yang sejatinya hanya sah disimpulkan melalui desain longitudinal berulang pada kohort individu yang sama.
+    \item Ketidakcermatan pemeriksaan pracetak menyebabkan lima kesalahan ketik angka statistik dan derajat bebas di Tabel 4 serta tiga kesalahan ketik nilai $F$, $df$, dan $p$ di naskah utama yang baru terungkap penuh setelah direplikasi langsung dari data mentah asli.
+\end{enumerate}
+
+% ============================================================================
+% DAFTAR PUSTAKA
+% ============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{barton2016}
+Barton, M., Yeatts, P. E., Henson, R. K., \& Martin, S. B. (2016). Moving beyond univariate post-hoc testing in exercise science: A primer on descriptive discriminate analysis. \textit{Research Quarterly for Exercise and Sport}, 87(4), 365--375. \url{https://doi.org/10.1080/02701367.2016.1213352}
+
+\bibitem{hagum2020}
+Hagum, C. N., \& Shalfawi, S. A. I. (2020). The factorial validity of the Norwegian version of the Multicomponent Training Distress Scale (MTDS-N). \textit{International Journal of Environmental Research and Public Health}, 17(20), 7603. \url{https://doi.org/10.3390/ijerph17207603}
+
+\bibitem{hagum2022}
+Nyhus Hagum, C., T\o nnessen, E., \& Shalfawi, S. A. I. (2022). Progression in training volume and perceived psychological and physiological training distress in Norwegian student athletes: A cross-sectional study. \textit{PLOS ONE}, 17(2), e0263575. \url{https://doi.org/10.1371/journal.pone.0263575}
+
+\bibitem{johnson2007}
+Johnson, R. A., \& Wichern, D. W. (2007). \textit{Applied Multivariate Statistical Analysis} (6th ed.). Upper Saddle River, NJ: Pearson Prentice Hall. (ISBN: 978-0-13-187715-3).
+
+\bibitem{main2009}
+Main, L., \& Grove, J. R. (2009). A multi-component assessment model for monitoring training distress among athletes. \textit{European Journal of Sport Science}, 9(4), 195--202. \url{https://doi.org/10.1080/17461390902818260}
+
+\bibitem{mardia1970}
+Mardia, K. V. (1970). Measures of multivariate skewness and kurtosis with applications. \textit{Biometrika}, 57(3), 519--530. \url{https://doi.org/10.1093/biomet/57.3.519}
+
+\bibitem{olson1976}
+Olson, C. L. (1976). On choosing a test statistic in multivariate analysis of variance. \textit{Psychological Bulletin}, 83(4), 579--586. \url{https://doi.org/10.1037/0033-2909.83.4.579}
+
+\bibitem{rencher2012}
+Rencher, A. C., \& Christensen, W. F. (2012). \textit{Methods of Multivariate Analysis} (3rd ed.). Hoboken, NJ: John Wiley \& Sons. \url{https://doi.org/10.1002/9781118391686}
+
+\end{thebibliography}
+
+\end{document}
